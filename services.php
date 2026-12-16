@@ -76,7 +76,16 @@ require __DIR__ . '/includes/header.php';
       </div>
     </div>
 
-    <div class="packages-grid">
+    <div class="mobile-swipe-bar" data-swipe-for="packagesTrack">
+      <span class="swipe-hint mono-tag">SWIPE PACKAGES</span>
+      <div class="swipe-controls">
+        <span class="swipe-counter mono-tag" data-swipe-counter>01 / <?= str_pad((string)count($EKM_PACKAGES), 2, '0', STR_PAD_LEFT) ?></span>
+        <button type="button" class="swipe-arrow" data-swipe-prev aria-label="Previous package">‹</button>
+        <button type="button" class="swipe-arrow" data-swipe-next aria-label="Next package">›</button>
+      </div>
+    </div>
+
+    <div class="packages-grid mobile-h-track" id="packagesTrack">
       <?php foreach ($EKM_PACKAGES as $idx => $pkg): ?>
       <article class="package-card <?= !empty($pkg['featured']) ? 'is-featured' : '' ?> reveal-up" data-delay="<?= $idx * 90 ?>">
         <div class="package-head">

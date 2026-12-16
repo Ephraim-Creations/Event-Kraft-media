@@ -52,7 +52,16 @@ require __DIR__ . '/includes/header.php';
 
 <section class="section section-light portfolio-section">
   <div class="container">
-    <div class="portfolio-grid" id="portfolioGrid">
+    <div class="mobile-swipe-bar" data-swipe-for="portfolioGrid">
+      <span class="swipe-hint mono-tag">SWIPE LEFT / RIGHT · TAP TO ZOOM</span>
+      <div class="swipe-controls">
+        <span class="swipe-counter mono-tag" data-swipe-counter id="portfolioSwipeCounter">01 / <?= str_pad((string)count($EKM_GALLERY), 2, '0', STR_PAD_LEFT) ?></span>
+        <button type="button" class="swipe-arrow" data-swipe-prev aria-label="Previous frame">‹</button>
+        <button type="button" class="swipe-arrow" data-swipe-next aria-label="Next frame">›</button>
+      </div>
+    </div>
+
+    <div class="portfolio-grid mobile-h-track mobile-h-single" id="portfolioGrid">
       <?php foreach ($EKM_GALLERY as $idx => $photo):
         $isLandscape = $photo['w'] > $photo['h'];
       ?>

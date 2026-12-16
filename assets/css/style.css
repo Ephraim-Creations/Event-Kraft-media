@@ -52,6 +52,7 @@ html {
   scroll-behavior: smooth;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
 }
 
 body {
@@ -61,7 +62,12 @@ body {
   line-height: 1.6;
   color: var(--ink-950);
   background-color: var(--white);
-  overflow-x: hidden;
+  overflow-x: clip;
+}
+
+main,
+.section {
+  overflow-x: clip;
 }
 
 img {
@@ -2476,6 +2482,11 @@ button, input, select, textarea {
   .marquee-track { animation: none !important; }
 }
 
+/* Mobile Swipe Hint & Controls Bar (Shown <= 768px) */
+.mobile-swipe-bar {
+  display: none;
+}
+
 /* ==========================================================================
    RESPONSIVE BREAKPOINTS
    ========================================================================== */
@@ -2489,6 +2500,18 @@ button, input, select, textarea {
   .contact-layout,
   .faq-layout {
     grid-template-columns: 1fr;
+  }
+
+  .hero-grid > *,
+  .section-head > *,
+  .services-interactive > *,
+  .coverage-split > *,
+  .service-detail-card > *,
+  .about-story-grid > *,
+  .contact-layout > *,
+  .faq-layout > * {
+    min-width: 0;
+    max-width: 100%;
   }
 
   .service-detail-card.is-reversed .service-detail-media { order: 0; }
@@ -2521,19 +2544,213 @@ button, input, select, textarea {
   }
 }
 
+@media (max-width: 768px) {
+  .container { width: min(100% - 1.5rem, var(--container-max)); }
+  .section { padding: 3.1rem 0; }
+  .section-head { gap: 1rem; margin-bottom: 1.5rem; }
+  .page-hero { padding: calc(var(--header-h) + 2.5rem) 0 2.1rem; }
+
+  /* Mobile Swipe Control Bar */
+  .mobile-swipe-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 0.9rem;
+  }
+
+  .swipe-hint {
+    color: var(--blue-600);
+    font-weight: 600;
+    font-size: 0.66rem;
+  }
+
+  .section-dark .swipe-hint { color: var(--blue-400); }
+
+  .swipe-controls {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+  }
+
+  .swipe-counter {
+    color: var(--ink-500);
+    font-size: 0.68rem;
+    margin-right: 0.25rem;
+  }
+  .section-dark .swipe-counter { color: var(--ink-light-muted); }
+
+  .swipe-arrow {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: 1px solid var(--border-light);
+    background: var(--white);
+    color: var(--ink-950);
+    display: grid;
+    place-items: center;
+    font-size: 1.15rem;
+    line-height: 1;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+  .swipe-arrow:active {
+    background: var(--navy-950);
+    color: var(--white);
+  }
+
+  /* Horizontal Snap Carousels for Compact Mobile Scrolling */
+  .mobile-h-track {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    gap: 0.9rem !important;
+    padding-bottom: 0.5rem;
+    margin-inline: -0.75rem;
+    padding-inline: 0.75rem;
+    scroll-padding-inline: 0.75rem;
+  }
+  .mobile-h-track::-webkit-scrollbar { display: none; }
+
+  .mobile-h-track .reveal-up,
+  .mobile-h-track .reveal-scale {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  /* Home Selected Stories: 1 crisp card per swipe */
+  .editorial-bento.mobile-h-track > .photo-card {
+    flex: 0 0 86%;
+    height: 370px;
+    scroll-snap-align: start;
+  }
+
+  /* Home Four Pillars of Craft: clean horizontal cards (fixes squeezed 3-col layout) */
+  .service-rows.mobile-h-track {
+    border-top: 0;
+  }
+  .service-rows.mobile-h-track > .service-row {
+    flex: 0 0 84%;
+    scroll-snap-align: start;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+    background: var(--white);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-md);
+    padding: 1.35rem 1.25rem !important;
+    position: relative;
+  }
+  .service-rows.mobile-h-track .service-row-body h3 {
+    font-size: 1.48rem;
+    padding-right: 2.8rem;
+  }
+  .service-rows.mobile-h-track .service-row-body p {
+    font-size: 0.9rem;
+    line-height: 1.55;
+  }
+  .service-rows.mobile-h-track .service-row-arrow {
+    position: absolute;
+    top: 1.15rem;
+    right: 1.15rem;
+    width: 36px;
+    height: 36px;
+  }
+
+  .service-preview-frame {
+    aspect-ratio: 16 / 11;
+  }
+  .service-preview-foot {
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    padding: 0.75rem 0.9rem;
+    font-size: 0.82rem;
+  }
+
+  /* Coverage Mosaic & Process Steps: horizontal swipe */
+  .coverage-mosaic.mobile-h-track > * {
+    flex: 0 0 82%;
+    scroll-snap-align: start;
+    aspect-ratio: 4 / 4.2;
+  }
+  .process-grid.mobile-h-track {
+    margin-bottom: 2rem;
+  }
+  .process-grid.mobile-h-track > .process-card {
+    flex: 0 0 84%;
+    scroll-snap-align: start;
+    padding: 1.45rem 1.3rem;
+  }
+
+  /* Portfolio Page: single-image swipeable deck + single-row scrollable filters */
+  .filter-bar {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    margin-top: 1.4rem;
+    padding-bottom: 0.25rem;
+  }
+  .filter-bar::-webkit-scrollbar { display: none; }
+  .filter-btn { flex: 0 0 auto; padding: 0.52rem 0.95rem; font-size: 0.84rem; }
+
+  .portfolio-section { padding-top: 1.8rem; }
+  .portfolio-grid.mobile-h-single > .portfolio-item {
+    flex: 0 0 90%;
+    scroll-snap-align: center;
+  }
+  .portfolio-grid.mobile-h-single .portfolio-thumb,
+  .portfolio-grid.mobile-h-single .portfolio-item.item-landscape .portfolio-thumb {
+    aspect-ratio: 4 / 4.6;
+  }
+  .portfolio-actions-bar { display: none; }
+
+  /* Packages horizontal swipe on /services */
+  .packages-grid.mobile-h-track > .package-card {
+    flex: 0 0 86%;
+    scroll-snap-align: start;
+    padding: 1.65rem 1.35rem;
+  }
+
+  /* Tighter dark/light card paddings so nothing overflows on 360px screens */
+  .quick-book-strip,
+  .booking-panel,
+  .contact-card-dark,
+  .footer-cta-band {
+    padding: 1.5rem 1.2rem;
+  }
+  .hero-section {
+    padding: calc(var(--header-h) + 2.2rem) 0 3rem;
+    min-height: auto;
+  }
+  .vf-caption-card {
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+    padding: 0.78rem 0.9rem;
+  }
+  .vf-title { font-size: 1.12rem; }
+  .direct-number-val { font-size: 1.35rem; }
+}
+
 @media (max-width: 640px) {
-  .container { width: min(100% - 1.75rem, var(--container-max)); }
   .hide-xs { display: none; }
   .header-actions .btn { display: none; }
-  .hero-title { font-size: clamp(2.35rem, 9.5vw, 3.1rem); }
-  .hero-lead { font-size: 0.98rem; }
-  .viewfinder-stage { min-height: 360px; }
+  .hero-title { font-size: clamp(2.2rem, 9.2vw, 3rem); }
+  .hero-lead { font-size: 0.95rem; margin-bottom: 1.5rem; }
+  .viewfinder-stage { min-height: 340px; }
 
-  .hero-slide-tabs { grid-template-columns: repeat(2, 1fr); }
-  .hero-stage-meta { grid-template-columns: 1fr; text-align: left; }
-  .editorial-bento { grid-template-columns: 1fr; grid-auto-rows: 310px; }
-  .bento-tall, .bento-std, .bento-wide { grid-column: span 1; grid-row: span 1; }
-  .portfolio-grid { grid-template-columns: 1fr; }
+  .hero-slide-tabs { grid-template-columns: repeat(2, 1fr); gap: 0.55rem; }
+  .hero-stage-meta { grid-template-columns: repeat(3, 1fr); gap: 0.5rem; padding: 0.8rem 0.85rem; }
+  .meta-stat strong { font-size: 0.82rem; }
+  .meta-stat span { font-size: 0.68rem; }
+
   .event-index-grid, .form-row-2, .quick-book-form, .pillars-grid, .footer-columns {
     grid-template-columns: 1fr;
   }
@@ -2546,5 +2763,5 @@ button, input, select, textarea {
   .lightbox-prev { left: 20px; }
   .lightbox-next { right: 20px; }
   .dock-wa-label { display: none; }
-  .dock-wa-btn { padding: 0.78rem; }
+  .dock-wa-btn { padding: 0.74rem; }
 }

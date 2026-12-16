@@ -29,6 +29,8 @@ $allowedRoutes = [
 ];
 
 if (isset($allowedRoutes[$route])) {
+    header('Cache-Control: public, max-age=60, s-maxage=3600, stale-while-revalidate=86400');
+    header('CDN-Cache-Control: public, s-maxage=3600, stale-while-revalidate=86400');
     require $rootDir . '/' . $allowedRoutes[$route];
     return;
 }

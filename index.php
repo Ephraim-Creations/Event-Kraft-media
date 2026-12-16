@@ -181,7 +181,16 @@ require __DIR__ . '/includes/header.php';
       </div>
     </div>
 
-    <div class="editorial-bento">
+    <div class="mobile-swipe-bar" data-swipe-for="homeBentoTrack">
+      <span class="swipe-hint mono-tag">SWIPE LEFT / RIGHT</span>
+      <div class="swipe-controls">
+        <span class="swipe-counter mono-tag" data-swipe-counter>01 / <?= str_pad((string)count($homeShowcase), 2, '0', STR_PAD_LEFT) ?></span>
+        <button type="button" class="swipe-arrow" data-swipe-prev aria-label="Previous photo">‹</button>
+        <button type="button" class="swipe-arrow" data-swipe-next aria-label="Next photo">›</button>
+      </div>
+    </div>
+
+    <div class="editorial-bento mobile-h-track" id="homeBentoTrack">
       <?php foreach ($homeShowcase as $i => $photo):
         $spanClass = match($i) {
           0, 6 => 'bento-tall',
@@ -244,8 +253,17 @@ require __DIR__ . '/includes/header.php';
       </div>
     </div>
 
+    <div class="mobile-swipe-bar" data-swipe-for="serviceRows">
+      <span class="swipe-hint mono-tag">SWIPE DISCIPLINES</span>
+      <div class="swipe-controls">
+        <span class="swipe-counter mono-tag" data-swipe-counter>01 / <?= str_pad((string)count($EKM_SERVICES), 2, '0', STR_PAD_LEFT) ?></span>
+        <button type="button" class="swipe-arrow" data-swipe-prev aria-label="Previous service">‹</button>
+        <button type="button" class="swipe-arrow" data-swipe-next aria-label="Next service">›</button>
+      </div>
+    </div>
+
     <div class="services-interactive">
-      <div class="service-rows" id="serviceRows">
+      <div class="service-rows mobile-h-track" id="serviceRows">
         <?php foreach ($EKM_SERVICES as $idx => $svc): ?>
         <div
           class="service-row <?= $idx === 0 ? 'is-active' : '' ?> reveal-up"
@@ -322,7 +340,7 @@ require __DIR__ . '/includes/header.php';
         </div>
       </div>
 
-      <div class="coverage-mosaic reveal-up" data-delay="140">
+      <div class="coverage-mosaic mobile-h-track" id="coverageMosaicTrack">
         <div class="mosaic-card mosaic-a js-lightbox-trigger"
              data-full="<?= e(asset('assets/images/gallery/ekm-33.webp')) ?>"
              data-title="Ever After in the Gardens"
@@ -372,7 +390,7 @@ require __DIR__ . '/includes/header.php';
       </div>
     </div>
 
-    <div class="process-grid">
+    <div class="process-grid mobile-h-track" id="processTrack">
       <div class="process-card reveal-up" data-delay="0">
         <span class="process-num mono-tag">STEP 01</span>
         <h3>Share Your Date &amp; Vision</h3>

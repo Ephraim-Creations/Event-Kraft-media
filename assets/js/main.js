@@ -454,11 +454,14 @@ document.addEventListener('DOMContentLoaded', () => {
     }, { passive: true });
   }
 
-  // Portfolio Filter + Load More
+  // Portfolio Filter + Load More (Desktop) / Full Swipe Deck (Mobile <= 768px)
   const filterBar = document.querySelector('.filter-bar');
   const portfolioItems = Array.from(document.querySelectorAll('.portfolio-item'));
+  const portfolioGrid = document.getElementById('portfolioGrid');
   const loadMoreBtn = document.getElementById('portfolioLoadMore');
   const remainingSpan = document.getElementById('portfolioRemaining');
+
+  const isMobileCarousel = () => window.innerWidth <= 768;
 
   if (filterBar && portfolioItems.length) {
     const PAGE_SIZE = 18;
@@ -470,13 +473,19 @@ document.addEventListener('DOMContentLoaded', () => {
         return activeCat === 'all' || item.getAttribute('data-cat') === activeCat;
       });
 
-      portfolioItems.forEach((item) => item.classList.add('is-hidden'));
-      matching.slice(0, visibleLimit).forEach((item) => item.classList.remove('is-hidden'));
+      const limit = isMobileCarousel() ? matching.length : visibleLimit;
 
-      const remaining = Math.max(0, matching.length - visibleLimit);
+      portfolioItems.forEach((item) => item.classList.add('is-hidden'));
+      matching.slice(0, limit).forEach((item) => item.classList.remove('is-hidden'));
+
+      const remaining = Math.max(0, matching.length - limit);
       if (loadMoreBtn) {
         loadMoreBtn.hidden = remaining === 0;
         if (remainingSpan) remainingSpan.textContent = `+${remaining}`;
+      }
+      if (portfolioGrid) {
+        portfolioGrid.scrollLeft = 0;
+        portfolioGrid.dispatchEvent(new Event('ekm:refresh-counter'));
       }
       refreshLightboxTriggers();
     };
@@ -500,8 +509,59 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     }
 
+    window.addEventListener('resize', applyPortfolioFilter, { passive: true });
     applyPortfolioFilter();
   }
+
+  /* ========================================================================
+     8B. MOBILE HORIZONTAL SWIPE CAROUSEL CONTROLS & LIVE COUNTERS
+     ======================================================================== */
+  document.querySelectorAll('.mobile-swipe-bar[data-swipe-for]').forEach((bar) => {
+    const trackId = bar.getAttribute('data-swipe-for');
+    const track = trackId ? document.getElementById(trackId) : null;
+    if (!track) return;
+
+    const counterEl = bar.querySelector('[data-swipe-counter]');
+    const prevBtn = bar.querySelector('[data-swipe-prev]');
+    const nextBtn = bar.querySelector('[data-swipe-next]');
+
+    const getVisibleSlides = () => Array.from(track.children).filter(
+      (el) => !el.classList.contains('is-hidden')
+    );
+
+    const updateCounter = () => {
+      const slides = getVisibleSlides();
+      const total = slides.length;
+      if (!counterEl || total === 0) return;
+      const firstWidth = slides[0].getBoundingClientRect().width || 1;
+      const step = firstWidth + 14;
+      const idx = Math.min(total, Math.max(1, Math.round(track.scrollLeft / step) + 1));
+      counterEl.textContent = `${String(idx).padStart(2, '0')} / ${String(total).padStart(2, '0')}`;
+    };
+
+    const scrollBySlide = (dir) => {
+      const slides = getVisibleSlides();
+      if (!slides.length) return;
+      const step = (slides[0].getBoundingClientRect().width || 300) + 14;
+      track.scrollBy({ left: dir * step, behavior: 'smooth' });
+    };
+
+    if (prevBtn) prevBtn.addEventListener('click', () => scrollBySlide(-1));
+    if (nextBtn) nextBtn.addEventListener('click', () => scrollBySlide(1));
+
+    let rafLock = false;
+    track.addEventListener('scroll', () => {
+      if (rafLock) return;
+      rafLock = true;
+      requestAnimationFrame(() => {
+        updateCounter();
+        rafLock = false;
+      });
+    }, { passive: true });
+
+    track.addEventListener('ekm:refresh-counter', updateCounter);
+    updateCounter();
+  });
 
   /* ========================================================================
      9. WHATSAPP BOOKING BUILDERS & COPY PHONE
