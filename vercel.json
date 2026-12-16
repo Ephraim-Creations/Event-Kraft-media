@@ -6,24 +6,29 @@
       "includeFiles": "{index,portfolio,services,about,contact,404}.php,includes/**,data/**"
     }
   },
-  "rewrites": [
-    { "source": "/", "destination": "/api/index.php" },
-    { "source": "/index.php", "destination": "/api/index.php" },
-    { "source": "/portfolio", "destination": "/api/index.php" },
-    { "source": "/portfolio.php", "destination": "/api/index.php" },
-    { "source": "/services", "destination": "/api/index.php" },
-    { "source": "/services.php", "destination": "/api/index.php" },
-    { "source": "/about", "destination": "/api/index.php" },
-    { "source": "/about.php", "destination": "/api/index.php" },
-    { "source": "/contact", "destination": "/api/index.php" },
-    { "source": "/contact.php", "destination": "/api/index.php" }
-  ],
-  "headers": [
+  "routes": [
     {
-      "source": "/assets/(.*)",
-      "headers": [
-        { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
-      ]
+      "src": "/assets/(.*)",
+      "headers": {
+        "Cache-Control": "public, max-age=31536000, immutable"
+      },
+      "dest": "/assets/$1"
+    },
+    {
+      "src": "/(robots\\.txt|sitemap\\.xml|llms\\.txt)",
+      "dest": "/$1"
+    },
+    {
+      "src": "^/$",
+      "dest": "/api/index.php?__route=index"
+    },
+    {
+      "src": "^/(index|portfolio|services|about|contact)(?:\\.php)?/?$",
+      "dest": "/api/index.php?__route=$1"
+    },
+    {
+      "src": "/(.*)",
+      "dest": "/api/index.php?__route=404"
     }
   ]
 }

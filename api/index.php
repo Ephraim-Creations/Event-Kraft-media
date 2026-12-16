@@ -6,12 +6,17 @@ declare(strict_types=1);
  * while keeping the root directory 100% ready for Truehost cPanel public_html.
  */
 $rootDir = dirname(__DIR__);
-$uriPath = urldecode(parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?: '/');
-$clean   = trim($uriPath, '/');
 
-// Strip optional .php extension
-if (str_ends_with($clean, '.php')) {
-    $clean = substr($clean, 0, -4);
+$route = isset($_GET['__route']) ? trim((string)$_GET['__route'], '/') : null;
+if ($route === null || $route === '') {
+    $uriPath = urldecode(parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?: '/');
+    $route   = trim($uriPath, '/');
+    if (str_ends_with($route, '.php')) {
+        $route = substr($route, 0, -4);
+    }
+    if ($route === 'api/index') {
+        $route = 'index';
+    }
 }
 
 $allowedRoutes = [
@@ -23,8 +28,8 @@ $allowedRoutes = [
     'contact'   => 'contact.php',
 ];
 
-if (isset($allowedRoutes[$clean])) {
-    require $rootDir . '/' . $allowedRoutes[$clean];
+if (isset($allowedRoutes[$route])) {
+    require $rootDir . '/' . $allowedRoutes[$route];
     return;
 }
 
