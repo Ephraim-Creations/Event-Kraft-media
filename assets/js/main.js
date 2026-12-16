@@ -246,7 +246,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (heroExif) heroExif.textContent = meta.exif;
         if (heroSlideCat) heroSlideCat.textContent = meta.cat;
         if (heroSlideTitle) heroSlideTitle.textContent = meta.title;
-        if (heroFrameNum) heroFrameNum.textContent = `FRAME 0${activeSlide + 1} / 0${heroSlides.length}`;
+        if (heroFrameNum) heroFrameNum.textContent = `0${activeSlide + 1} / 0${heroSlides.length}`;
       }
     };
 

@@ -87,43 +87,37 @@ require __DIR__ . '/includes/header.php';
       </div>
     </div>
 
-    <!-- Right Viewfinder Cinema Stage -->
+    <!-- Right Viewfinder Cinema Stage (Clean Unobstructed Photo + Caption Below) -->
     <div class="hero-stage-wrap">
-      <div class="viewfinder-stage" id="heroStage" data-cursor="view">
-        <!-- Viewfinder Corner Brackets -->
-        <span class="vf-bracket vf-tl" aria-hidden="true"></span>
-        <span class="vf-bracket vf-tr" aria-hidden="true"></span>
-        <span class="vf-bracket vf-bl" aria-hidden="true"></span>
-        <span class="vf-bracket vf-br" aria-hidden="true"></span>
-
-        <div class="vf-top-overlay mono-tag">
-          <span>AF-C · EYE TRACK</span>
-          <span id="heroFrameNum">FRAME 01 / 04</span>
+      <div class="hero-stage-card">
+        <div class="viewfinder-stage" id="heroStage" data-cursor="view">
+          <div class="hero-slides" id="heroSlides">
+            <?php foreach ($EKM_HERO_SLIDES as $idx => $slide): ?>
+            <figure class="hero-slide <?= $idx === 0 ? 'is-active' : '' ?>" data-index="<?= $idx ?>">
+              <img
+                src="<?= e(asset('assets/images/gallery/' . $slide['file'])) ?>"
+                alt="<?= e($slide['title'] . ' — ' . SITE_NAME) ?>"
+                style="object-position: <?= e($slide['position']) ?>;"
+                loading="<?= $idx === 0 ? 'eager' : 'lazy' ?>"
+                decoding="async"
+                <?= $idx === 0 ? 'fetchpriority="high"' : '' ?>
+              >
+            </figure>
+            <?php endforeach; ?>
+          </div>
         </div>
 
-        <div class="hero-slides" id="heroSlides">
-          <?php foreach ($EKM_HERO_SLIDES as $idx => $slide): ?>
-          <figure class="hero-slide <?= $idx === 0 ? 'is-active' : '' ?>" data-index="<?= $idx ?>">
-            <img
-              src="<?= e(asset('assets/images/gallery/' . $slide['file'])) ?>"
-              alt="<?= e($slide['title'] . ' — ' . SITE_NAME) ?>"
-              style="object-position: <?= e($slide['position']) ?>;"
-              loading="<?= $idx === 0 ? 'eager' : 'lazy' ?>"
-              decoding="async"
-              <?= $idx === 0 ? 'fetchpriority="high"' : '' ?>
-            >
-          </figure>
-          <?php endforeach; ?>
-        </div>
-
-        <div class="vf-caption-card">
+        <div class="vf-caption-bar">
           <div>
             <span class="vf-cat mono-tag" id="heroSlideCat"><?= e($EKM_HERO_SLIDES[0]['category']) ?></span>
             <strong class="vf-title" id="heroSlideTitle"><?= e($EKM_HERO_SLIDES[0]['title']) ?></strong>
           </div>
-          <a href="/portfolio" class="vf-open-link" aria-label="View Portfolio" data-cursor="link">
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
-          </a>
+          <div class="vf-caption-right">
+            <span class="mono-tag vf-frame-num" id="heroFrameNum">01 / 04</span>
+            <a href="/portfolio" class="vf-open-link" aria-label="View Portfolio" data-cursor="link">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+            </a>
+          </div>
         </div>
       </div>
 
@@ -222,12 +216,12 @@ require __DIR__ . '/includes/header.php';
             decoding="async"
           >
         </div>
-        <div class="photo-card-overlay">
-          <span class="photo-cat-badge mono-tag"><?= e($EKM_CATEGORIES[$photo['cat']] ?? $photo['cat']) ?></span>
-          <div class="photo-card-info">
+        <div class="photo-card-caption">
+          <div>
             <h3><?= e($photo['title']) ?></h3>
-            <span class="mono-tag"><?= e($photo['loc']) ?></span>
+            <span class="mono-tag photo-card-loc"><?= e($photo['loc']) ?></span>
           </div>
+          <span class="portfolio-cat-chip mono-tag"><?= e($EKM_CATEGORIES[$photo['cat']] ?? $photo['cat']) ?></span>
         </div>
       </article>
       <?php endforeach; ?>
@@ -288,20 +282,24 @@ require __DIR__ . '/includes/header.php';
       </div>
 
       <div class="service-preview-col reveal-up" data-delay="120">
-        <div class="service-preview-frame" data-cursor="play">
-          <div class="service-preview-tag mono-tag">
-            <span class="rec-pulse"></span>
-            <span id="servicePreviewLabel"><?= e($EKM_SERVICES[0]['title']) ?></span>
+        <div class="service-preview-card">
+          <div class="service-preview-media" data-cursor="view">
+            <img
+              src="<?= e(asset('assets/images/gallery/' . $EKM_SERVICES[0]['image'])) ?>"
+              alt="<?= e($EKM_SERVICES[0]['title']) ?>"
+              id="servicePreviewImg"
+              loading="lazy"
+              decoding="async"
+            >
           </div>
-          <img
-            src="<?= e(asset('assets/images/gallery/' . $EKM_SERVICES[0]['image'])) ?>"
-            alt="<?= e($EKM_SERVICES[0]['title']) ?>"
-            id="servicePreviewImg"
-            loading="lazy"
-            decoding="async"
-          >
-          <div class="service-preview-foot">
-            <span>Ready to reserve your production crew?</span>
+          <div class="service-preview-panel">
+            <div class="service-preview-meta">
+              <span class="service-preview-kicker mono-tag">
+                <span class="rec-pulse"></span>
+                <span id="servicePreviewLabel"><?= e($EKM_SERVICES[0]['title']) ?></span>
+              </span>
+              <p>Need this for your upcoming event?</p>
+            </div>
             <a href="/contact#booking" class="btn btn-crimson btn-sm" data-cursor="book">Get Quote</a>
           </div>
         </div>

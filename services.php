@@ -37,7 +37,6 @@ require __DIR__ . '/includes/header.php';
             loading="lazy"
             decoding="async"
           >
-          <span class="service-detail-num mono-tag"><?= e($svc['num']) ?> / 04</span>
         </div>
         <div class="service-detail-body">
           <span class="eyebrow">DISCIPLINE <?= e($svc['num']) ?></span>

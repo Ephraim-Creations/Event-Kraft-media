@@ -150,8 +150,10 @@ require __DIR__ . '/includes/header.php';
         </div>
 
         <div class="contact-preview-photo">
-          <img src="<?= e(asset('assets/images/thumbs/ekm-42.webp')) ?>" alt="Event Kraft Media outdoor wedding photography" loading="lazy" decoding="async">
-          <div class="contact-photo-cap mono-tag">YOU CELEBRATE · WE CAPTURE</div>
+          <div class="contact-preview-img-wrap">
+            <img src="<?= e(asset('assets/images/thumbs/ekm-42.webp')) ?>" alt="Event Kraft Media outdoor wedding photography" loading="lazy" decoding="async">
+          </div>
+          <div class="contact-photo-bar mono-tag">YOU CELEBRATE · WE CAPTURE</div>
         </div>
       </aside>
 
