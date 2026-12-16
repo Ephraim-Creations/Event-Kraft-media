@@ -2577,6 +2577,7 @@ button, input, select, textarea {
     color: var(--ink-500);
     font-size: 0.68rem;
     margin-right: 0.25rem;
+    white-space: nowrap;
   }
   .section-dark .swipe-counter { color: var(--ink-light-muted); }
 
