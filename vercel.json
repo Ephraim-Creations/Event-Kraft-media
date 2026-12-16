@@ -1,0 +1,29 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "functions": {
+    "api/index.php": {
+      "runtime": "vercel-php@0.9.0",
+      "includeFiles": "{index,portfolio,services,about,contact,404}.php,includes/**,data/**"
+    }
+  },
+  "rewrites": [
+    { "source": "/", "destination": "/api/index.php" },
+    { "source": "/index.php", "destination": "/api/index.php" },
+    { "source": "/portfolio", "destination": "/api/index.php" },
+    { "source": "/portfolio.php", "destination": "/api/index.php" },
+    { "source": "/services", "destination": "/api/index.php" },
+    { "source": "/services.php", "destination": "/api/index.php" },
+    { "source": "/about", "destination": "/api/index.php" },
+    { "source": "/about.php", "destination": "/api/index.php" },
+    { "source": "/contact", "destination": "/api/index.php" },
+    { "source": "/contact.php", "destination": "/api/index.php" }
+  ],
+  "headers": [
+    {
+      "source": "/assets/(.*)",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
+      ]
+    }
+  ]
+}
