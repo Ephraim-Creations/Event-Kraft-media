@@ -1459,6 +1459,11 @@ button, input, select, textarea {
   overflow: hidden;
 }
 
+.page-hero > .container {
+  position: relative;
+  z-index: 2;
+}
+
 .page-hero-light {
   background: var(--paper);
   border-bottom: 1px solid var(--border-light);
