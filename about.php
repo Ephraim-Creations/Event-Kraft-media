@@ -15,10 +15,10 @@ require __DIR__ . '/includes/header.php';
 <section class="page-hero page-hero-dark">
   <div class="hero-ambient" aria-hidden="true"></div>
   <div class="container">
-    <span class="eyebrow eyebrow-light reveal-up">THE STUDIO // EVENT KRAFT MEDIA</span>
-    <h1 class="page-hero-title title-light reveal-up" data-delay="60">Built on Craft, Calm Direction &amp; <em>True Colour.</em></h1>
-    <p class="page-hero-lead desc-light reveal-up" data-delay="120">
-      We believe great event photography and filmmaking shouldn’t feel stiff or over-processed. It should feel alive—the exact energy, pride, and warmth of the day preserved forever.
+    <span class="eyebrow eyebrow-light">ABOUT US // SULTAN HAMUD, MAKUENI</span>
+    <h1 class="page-hero-title title-light">Friendly Team. Clear Photos. <em>On-Time Delivery.</em></h1>
+    <p class="page-hero-lead desc-light">
+      We make photography and video easy and stress-free—so you can enjoy your celebration while we capture every memory clearly.
     </p>
   </div>
 </section>
@@ -44,41 +44,41 @@ require __DIR__ . '/includes/header.php';
       </div>
 
       <div class="about-copy-col reveal-up" data-delay="120">
-        <span class="eyebrow">OUR PHILOSOPHY</span>
+        <span class="eyebrow">WHO WE ARE</span>
         <h2 class="section-title">Your Event. Our Lens. <em>Your Memories.</em></h2>
         <p>
-          Event Kraft Media was founded with a straightforward commitment: give every couple, graduate, family, and brand the same cinema-grade visual care—whether we’re documenting an intimate outdoor portrait session or directing a multi-camera live broadcast.
+          Event Kraft Media is a photography and videography team based in <strong>Sultan Hamud, Makueni County</strong>, serving clients across Makueni, Machakos, Kajiado, Nairobi, and all of Kenya.
         </p>
         <p>
-          We invest in fast prime lenses, colour-accurate studio lighting, stabilized 4K cinema rigs, aerial drones, and clean wireless audio—backed by a team that shows up early, blends gracefully into your celebration, and delivers on the exact date promised.
+          We use sharp cameras, pro lighting, steady 4K video gear, drones, and wireless microphones. Our goal is simple: arrive on time, make you feel comfortable in front of the camera, and deliver clean photos and videos you will be proud to share.
         </p>
 
         <div class="pillars-grid">
           <div class="pillar-item">
             <span class="mono-tag">01</span>
-            <h4>High-Quality Equipment</h4>
-            <p>Full-frame optics, 4K cinema cameras, gimbals, and dedicated wireless audio for crisp detail in any light.</p>
+            <h4>Sharp Cameras &amp; Clear Sound</h4>
+            <p>Pro cameras, bright lighting, drones, and wireless mics so photos look crisp and speeches sound clear.</p>
           </div>
           <div class="pillar-item">
             <span class="mono-tag">02</span>
-            <h4>Refined Colour Grading</h4>
-            <p>Natural skin tones, rich contrast, and consistent editorial grading across both still galleries and films.</p>
+            <h4>Clean, Natural Editing</h4>
+            <p>Natural skin tones and bright, true colours that look great on phones, social media, and printed albums.</p>
           </div>
           <div class="pillar-item">
             <span class="mono-tag">03</span>
-            <h4>On Time, Every Time</h4>
-            <p>Punctual arrival on event day and reliable turnaround from 48-hour previews to final master delivery.</p>
+            <h4>Always On Time</h4>
+            <p>We arrive early on your event day and send your first preview photos within 24–48 hours.</p>
           </div>
           <div class="pillar-item">
             <span class="mono-tag">04</span>
-            <h4>Passionate &amp; Creative Crew</h4>
-            <p>Calm pose guidance for camera-shy guests paired with sharp documentary instincts for candid moments.</p>
+            <h4>Friendly Pose Guidance</h4>
+            <p>Camera-shy? No problem—we guide you gently so every portrait looks relaxed and natural.</p>
           </div>
         </div>
 
         <div class="about-cta-row">
-          <a href="/portfolio" class="btn btn-primary" data-cursor="link">Explore Our Work</a>
-          <a href="/contact#booking" class="btn btn-outline-dark" data-cursor="book">Book a Consultation</a>
+          <a href="/portfolio" class="btn btn-primary" data-cursor="link">See Our Photos</a>
+          <a href="<?= e(SITE_TIKTOK_URL) ?>" target="_blank" rel="noopener noreferrer" class="btn btn-outline-dark" data-cursor="link">Follow on TikTok</a>
         </div>
       </div>
     </div>

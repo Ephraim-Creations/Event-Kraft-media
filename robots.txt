@@ -3,4 +3,20 @@ Allow: /
 Disallow: /includes/
 Disallow: /data/
 
-Sitemap: /sitemap.xml
+# Welcome AI search & answer engines (AEO / GEO)
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+Sitemap: https://event-kraft-media.vercel.app/sitemap.xml

@@ -14,10 +14,10 @@ require __DIR__ . '/includes/header.php';
 
 <section class="page-hero page-hero-light">
   <div class="container">
-    <span class="eyebrow reveal-up">BOOKINGS DESK // DIRECT LINE <?= e(SITE_PHONE_LOCAL) ?></span>
-    <h1 class="page-hero-title reveal-up" data-delay="60">Let’s Lock In Your <em>Event Date.</em></h1>
-    <p class="page-hero-lead reveal-up" data-delay="120">
-      Build your booking brief below to launch a pre-formatted WhatsApp inquiry straight to our production desk, or call us directly.
+    <span class="eyebrow">BOOKING DESK // <?= e(SITE_PHONE_LOCAL) ?></span>
+    <h1 class="page-hero-title">Book Your Event <em>Today.</em></h1>
+    <p class="page-hero-lead">
+      Fill in your details below to send us a quick WhatsApp message, or call us directly. Based in Sultan Hamud, Makueni — we travel anywhere in Kenya.
     </p>
   </div>
 </section>
@@ -131,15 +131,19 @@ require __DIR__ . '/includes/header.php';
 
           <ul class="contact-details-list">
             <li>
-              <span class="mono-tag">COVERAGE</span>
+              <span class="mono-tag">BASE LOCATION</span>
               <strong><?= e(SITE_LOCATION) ?></strong>
+            </li>
+            <li>
+              <span class="mono-tag">TIKTOK</span>
+              <a href="<?= e(SITE_TIKTOK_URL) ?>" target="_blank" rel="noopener noreferrer" class="footer-credit-link" data-cursor="link"><?= e(SITE_TIKTOK_HANDLE) ?> ↗</a>
             </li>
             <li>
               <span class="mono-tag">WORKING HOURS</span>
               <strong><?= e(SITE_HOURS) ?></strong>
             </li>
             <li>
-              <span class="mono-tag">TURNAROUND</span>
+              <span class="mono-tag">DELIVERY</span>
               <strong>24–48h Previews · Fast Full Delivery</strong>
             </li>
           </ul>

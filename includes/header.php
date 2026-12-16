@@ -4,10 +4,11 @@ declare(strict_types=1);
 require_once __DIR__ . '/config.php';
 
 $pageTitle       = $pageTitle       ?? SITE_NAME . ' — ' . SITE_TAGLINE;
-$pageDescription = $pageDescription ?? 'Event Kraft Media delivers editorial photography, cinematic 4K videography, aerial drone coverage, and live streaming for weddings, ruracios, graduations, portraits, and corporate events. Book: 0742 508 863.';
+$pageDescription = $pageDescription ?? 'Event Kraft Media provides clear photography, 4K videography, drone shots, and live streaming in Sultan Hamud, Makueni, and across Kenya. Call or WhatsApp 0742 508 863.';
 $currentPage     = $currentPage     ?? 'home';
-$headerTheme     = $headerTheme     ?? 'dark'; // 'dark' over dark hero, 'light' over light top
+$headerTheme     = $headerTheme     ?? 'dark';
 $preloadHero     = $preloadHero     ?? null;
+$pageFaqs        = $pageFaqs        ?? [];
 
 $canonicalPath = $currentPage === 'home' ? '/' : '/' . $currentPage;
 $canonicalUrl  = site_base_url() . $canonicalPath;
@@ -20,9 +21,13 @@ $ogImageUrl    = site_base_url() . '/assets/images/brand/og-cover.jpg';
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title><?= e($pageTitle) ?></title>
   <meta name="description" content="<?= e($pageDescription) ?>">
-  <meta name="keywords" content="Event Kraft Media, photography Kenya, videography Kenya, wedding photographer Kenya, ruracio photography, graduation photoshoot, aerial drone coverage, event live streaming Kenya, portrait studio, 0742508863">
+  <meta name="keywords" content="Event Kraft Media, photography Sultan Hamud, photographer Makueni, videography Kenya, wedding photographer Makueni, ruracio photography Kenya, graduation photoshoot, aerial drone Kenya, live streaming Kenya, 0742508863">
   <meta name="author" content="<?= e(SITE_NAME) ?>">
   <meta name="robots" content="index, follow">
+  <meta name="geo.region" content="KE-23">
+  <meta name="geo.placename" content="Sultan Hamud, Makueni">
+  <meta name="geo.position" content="-2.0167;37.3667">
+  <meta name="ICBM" content="-2.0167, 37.3667">
   <link rel="canonical" href="<?= e($canonicalUrl) ?>">
   <link rel="alternate" type="text/plain" title="LLMs Context" href="/llms.txt">
 
@@ -59,7 +64,7 @@ $ogImageUrl    = site_base_url() . '/assets/images/brand/og-cover.jpg';
   <link rel="stylesheet" href="<?= e(asset('assets/css/style.css')) ?>">
 
   <script type="application/ld+json">
-<?= render_json_ld($pageTitle, $pageDescription, $canonicalUrl) ?>
+<?= render_json_ld($pageTitle, $pageDescription, $canonicalUrl, $pageFaqs) ?>
   </script>
 </head>
 <body class="page-<?= e($currentPage) ?>" data-header-theme="<?= e($headerTheme) ?>">
@@ -142,11 +147,16 @@ $ogImageUrl    = site_base_url() . '/assets/images/brand/og-cover.jpg';
       <a href="/contact" class="mobile-nav-link <?= is_active_page('contact', $currentPage) ? 'is-active' : '' ?>"><span>05</span> Book &amp; Contact</a>
     </nav>
     <div class="mobile-drawer-footer">
-      <p class="mobile-drawer-caption">Direct Booking Line</p>
+      <p class="mobile-drawer-caption">Based in Sultan Hamud, Makueni · Call or WhatsApp</p>
       <a href="tel:<?= e(SITE_PHONE_E164) ?>" class="mobile-phone-link"><?= e(SITE_PHONE_LOCAL) ?></a>
-      <a href="<?= e(whatsapp_url()) ?>" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-block">
-        WhatsApp Us Now
-      </a>
+      <div class="mobile-drawer-actions">
+        <a href="<?= e(whatsapp_url()) ?>" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-block">
+          WhatsApp Us Now
+        </a>
+        <a href="<?= e(SITE_TIKTOK_URL) ?>" target="_blank" rel="noopener noreferrer" class="btn btn-outline-light btn-block">
+          TikTok <?= e(SITE_TIKTOK_HANDLE) ?>
+        </a>
+      </div>
     </div>
   </aside>
 

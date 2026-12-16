@@ -5,9 +5,10 @@ require_once __DIR__ . '/includes/config.php';
 require_once __DIR__ . '/data/media.php';
 
 $pageTitle       = 'Services & Packages — ' . SITE_NAME;
-$pageDescription = 'Explore Event Kraft Media services: editorial photography, cinematic 4K videography, aerial drone cinematography, and multi-camera live streaming across Kenya.';
+$pageDescription = 'Simple, clear event photography, 4K videography, drone shots, and live streaming packages by Event Kraft Media in Sultan Hamud, Makueni, and across Kenya.';
 $currentPage     = 'services';
 $headerTheme     = 'dark';
+$pageFaqs        = $EKM_FAQS;
 
 require __DIR__ . '/includes/header.php';
 ?>
@@ -15,10 +16,10 @@ require __DIR__ . '/includes/header.php';
 <section class="page-hero page-hero-dark">
   <div class="hero-ambient" aria-hidden="true"></div>
   <div class="container">
-    <span class="eyebrow eyebrow-light reveal-up"><span class="rec-pulse"></span> FULL-SPECTRUM PRODUCTION</span>
-    <h1 class="page-hero-title title-light reveal-up" data-delay="60">Crafted Coverage for Every <em>Scale of Event.</em></h1>
-    <p class="page-hero-lead desc-light reveal-up" data-delay="120">
-      From solo portrait lookbooks to full wedding days with cinema cameras, aerial drone pilots, and live broadcast switching.
+    <span class="eyebrow eyebrow-light"><span class="rec-pulse"></span> PHOTO · VIDEO · DRONE · LIVE</span>
+    <h1 class="page-hero-title title-light">Simple, Clear Services for <em>Every Event.</em></h1>
+    <p class="page-hero-lead desc-light">
+      From short studio portrait shoots to full wedding days with 4K video, aerial drone views, and live streaming for family far away.
     </p>
   </div>
 </section>
@@ -68,11 +69,11 @@ require __DIR__ . '/includes/header.php';
   <div class="container">
     <div class="section-head reveal-up">
       <div>
-        <span class="eyebrow">TAILORED PACKAGES</span>
-        <h2 class="section-title">Flexible Tiers Built Around <em>Your Schedule.</em></h2>
+        <span class="eyebrow">EVENT PACKAGES</span>
+        <h2 class="section-title">Choose a Package That Fits <em>Your Event.</em></h2>
       </div>
       <div class="section-head-right">
-        <p class="section-desc">Every event is unique. Start with one of our three core production tiers and customize hours, crew size, drone, or photobooks.</p>
+        <p class="section-desc">Every event is different. Pick one of our three main options below, and we will send you a fair quote based on your date and location.</p>
       </div>
     </div>
 

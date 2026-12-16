@@ -4,11 +4,12 @@ declare(strict_types=1);
 require_once __DIR__ . '/includes/config.php';
 require_once __DIR__ . '/data/media.php';
 
-$pageTitle       = SITE_NAME . ' — Photography, 4K Videography, Drone & Live Streaming';
-$pageDescription = 'Event Kraft Media crafts editorial photography, cinematic 4K videography, aerial drone films, and multi-camera live streaming for weddings, ruracios, graduations, portraits, and corporate events. Book: 0742 508 863.';
+$pageTitle       = SITE_NAME . ' — Photography, 4K Videography, Drone & Live Streaming in Kenya';
+$pageDescription = 'Event Kraft Media provides clear photography, 4K video, drone shots, and live streaming for weddings, ruracios, graduations, portraits, and parties. Based in Sultan Hamud, Makueni — serving all of Kenya. Call or WhatsApp 0742 508 863.';
 $currentPage     = 'home';
 $headerTheme     = 'dark';
 $preloadHero     = 'assets/images/gallery/' . $EKM_HERO_SLIDES[0]['file'];
+$pageFaqs        = $EKM_FAQS;
 
 // Hand-curated 8-frame home bento sequence (perfect 12-col symmetric fill, landscape photos in wide slots 1 & 7)
 $homeOrder = ['ekm-41.webp', 'ekm-42.webp', 'ekm-25.webp', 'ekm-30.webp', 'ekm-23.webp', 'ekm-32.webp', 'ekm-01.webp', 'ekm-08.webp'];
@@ -46,11 +47,11 @@ require __DIR__ . '/includes/header.php';
       <h1 class="hero-title">
         <span class="line-mask"><span class="line-inner">You Celebrate.</span></span>
         <span class="line-mask"><span class="line-inner">We Capture <em>Every</em></span></span>
-        <span class="line-mask"><span class="line-inner"><em>Living Frame.</em></span></span>
+        <span class="line-mask"><span class="line-inner"><em>Special Moment.</em></span></span>
       </h1>
 
       <p class="hero-lead">
-        Event Kraft Media pairs editorial still photography with cinematic 4K filmmaking, aerial drone optics, and multi-camera live streaming—preserving weddings, graduations, studio portraits, and milestone events with honest colour and timeless polish.
+        Event Kraft Media offers clear photography, 4K video, aerial drone shots, and live streaming for weddings, ruracios, graduations, birthdays, portraits, and corporate events. Based in Sultan Hamud, Makueni — we travel anywhere in Kenya.
       </p>
 
       <div class="hero-actions">
@@ -169,13 +170,13 @@ require __DIR__ . '/includes/header.php';
   <div class="container">
     <div class="section-head reveal-up">
       <div>
-        <span class="eyebrow">SELECTED ARCHIVE // 01</span>
-        <h2 class="section-title">Frames Built to Outlive the <em>Occasion.</em></h2>
+        <span class="eyebrow">OUR RECENT WORK // 01</span>
+        <h2 class="section-title">Real Photos From Real <em>Celebrations.</em></h2>
       </div>
       <div class="section-head-right">
-        <p class="section-desc">Real weddings, academic milestones, studio lookbooks, and sunlit lifestyle sessions captured across Kenya by the Event Kraft Media team.</p>
+        <p class="section-desc">See real weddings, graduations, studio shoots, and family events captured by Event Kraft Media. Tap any photo to zoom in.</p>
         <a href="/portfolio" class="text-link" data-cursor="link">
-          <span>Open Full <?= count($EKM_GALLERY) ?>-Frame Gallery</span>
+          <span>See All <?= count($EKM_GALLERY) ?> Photos</span>
           <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
         </a>
       </div>
@@ -241,13 +242,13 @@ require __DIR__ . '/includes/header.php';
   <div class="container">
     <div class="section-head reveal-up">
       <div>
-        <span class="eyebrow">DISCIPLINES // 02</span>
-        <h2 class="section-title">Photography, Cinema, Drone &amp; <em>Live Broadcast.</em></h2>
+        <span class="eyebrow">OUR SERVICES // 02</span>
+        <h2 class="section-title">Photos, 4K Video, Drone &amp; <em>Live Streaming.</em></h2>
       </div>
       <div class="section-head-right">
-        <p class="section-desc">One cohesive creative crew handling stills, motion, aerials, and multi-camera live streaming—so every deliverable shares the same visual signature.</p>
+        <p class="section-desc">Everything you need for your event in one team — clear photos, steady 4K video, aerial drone shots, and smooth live streaming.</p>
         <a href="/services" class="text-link" data-cursor="link">
-          <span>Compare Packages &amp; Deliverables</span>
+          <span>See Services &amp; Packages</span>
           <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
         </a>
       </div>
@@ -316,10 +317,10 @@ require __DIR__ . '/includes/header.php';
   <div class="container">
     <div class="coverage-split">
       <div class="coverage-left reveal-up">
-        <span class="eyebrow eyebrow-light">ALL OCCASIONS // 03</span>
-        <h2 class="section-title title-light">Bring Your Events. <em>We Cover Them All.</em></h2>
+        <span class="eyebrow eyebrow-light">EVENTS WE COVER // 03</span>
+        <h2 class="section-title title-light">Bring Your Event. <em>We Cover It All.</em></h2>
         <p class="section-desc desc-light">
-          Whether it’s a full-scale wedding, an intimate ruracio, a university graduation, a church thanksgiving, or a high-energy concert—our crew arrives prepared with redundant cameras, cinema lighting, and calm direction.
+          From weddings and ruracios to graduations, church services, birthdays, and corporate events — we arrive on time with backup cameras, good lighting, and clear sound gear.
         </p>
 
         <ul class="event-index-grid">
@@ -382,29 +383,29 @@ require __DIR__ . '/includes/header.php';
   <div class="container">
     <div class="section-head reveal-up">
       <div>
-        <span class="eyebrow">THE WORKFLOW // 04</span>
-        <h2 class="section-title">Effortless From First Call to <em>Final Gallery.</em></h2>
+        <span class="eyebrow">HOW IT WORKS // 04</span>
+        <h2 class="section-title">Simple Booking, <em>Fast Delivery.</em></h2>
       </div>
       <div class="section-head-right">
-        <p class="section-desc">Clear communication, punctual crew arrival, and carefully graded photography and films delivered right on schedule.</p>
+        <p class="section-desc">Easy communication, punctual arrival on your event day, and clean edited photos and videos delivered on time.</p>
       </div>
     </div>
 
     <div class="process-grid mobile-h-track" id="processTrack">
       <div class="process-card reveal-up" data-delay="0">
         <span class="process-num mono-tag">STEP 01</span>
-        <h3>Share Your Date &amp; Vision</h3>
-        <p>Send us your event date, venue, and desired coverage (photography, 4K film, drone, or live stream) via WhatsApp or call <?= e(SITE_PHONE_LOCAL) ?>.</p>
+        <h3>Tell Us Your Event Date</h3>
+        <p>Call or WhatsApp <?= e(SITE_PHONE_LOCAL) ?> with your event date, location, and whether you need photos, video, drone, or live streaming.</p>
       </div>
       <div class="process-card reveal-up" data-delay="90">
         <span class="process-num mono-tag">STEP 02</span>
-        <h3>Directed Shoot &amp; Coverage</h3>
-        <p>We arrive early with dual camera rigs, studio lighting, and clean audio gear—guiding portraits naturally while capturing every unscripted emotion.</p>
+        <h3>We Cover Your Event</h3>
+        <p>Our team arrives early with pro cameras, lights, and clear audio mics. We guide your poses and capture every big and small moment.</p>
       </div>
       <div class="process-card reveal-up" data-delay="180">
         <span class="process-num mono-tag">STEP 03</span>
-        <h3>Rapid Grading &amp; Delivery</h3>
-        <p>Receive crisp preview selects in 24–48 hours, followed by your complete high-resolution retouched gallery and cinema-graded 4K video.</p>
+        <h3>Receive Edited Files Fast</h3>
+        <p>Get your first preview photos in 24–48 hours, followed by your full edited photo gallery and 4K video ready to share and print.</p>
       </div>
     </div>
 
@@ -446,6 +447,32 @@ require __DIR__ . '/includes/header.php';
           <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
         </button>
       </form>
+    </div>
+
+    <!-- Compact AEO FAQ Band on Home -->
+    <div class="home-faq-wrap" id="faq">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">COMMON QUESTIONS // 05</span>
+          <h2 class="section-title">Quick Answers Before You <em>Book.</em></h2>
+        </div>
+        <div class="section-head-right">
+          <p class="section-desc">Clear answers about where we are based, how fast we deliver, and how to reserve your event date.</p>
+        </div>
+      </div>
+      <div class="faq-list">
+        <?php foreach ($EKM_FAQS as $idx => $faq): ?>
+        <details class="faq-item" <?= $idx === 0 ? 'open' : '' ?>>
+          <summary data-cursor="link">
+            <span><?= e($faq['q']) ?></span>
+            <span class="faq-plus" aria-hidden="true"></span>
+          </summary>
+          <div class="faq-answer">
+            <p><?= e($faq['a']) ?></p>
+          </div>
+        </details>
+        <?php endforeach; ?>
+      </div>
     </div>
   </div>
 </section>

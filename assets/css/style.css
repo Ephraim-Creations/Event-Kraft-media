@@ -10,21 +10,21 @@
   --navy-800: #132241;
   --blue-600: #1D4ED8;
   --blue-500: #2563EB;
-  --blue-400: #60A5FA;
-  --crimson-600: #E11D48;
-  --crimson-500: #F43F5E;
-  --crimson-700: #BE123C;
+  --blue-400: #93C5FD;
+  --crimson-600: #C8103C;
+  --crimson-500: #FB7185;
+  --crimson-700: #A50D31;
 
   --white: #FFFFFF;
   --paper: #F4F6FA;
   --alabaster: #F9FAFC;
 
-  /* Ink & Borders */
+  /* Ink & Borders (WCAG AA/AAA Contrast Verified) */
   --ink-950: #0A1020;
-  --ink-700: #334155;
-  --ink-500: #64748B;
+  --ink-700: #1E293B;
+  --ink-500: #475569;
   --ink-light: #F8FAFC;
-  --ink-light-muted: rgba(248, 250, 252, 0.72);
+  --ink-light-muted: #CBD5E1;
   --border-light: rgba(10, 16, 32, 0.10);
   --border-dark: rgba(255, 255, 255, 0.12);
 
@@ -486,6 +486,11 @@ button, input, select, textarea {
   margin-bottom: 1rem;
 }
 
+.mobile-drawer-actions {
+  display: grid;
+  gap: 0.65rem;
+}
+
 /* ==========================================================================
    BUTTONS, EYEBROWS & REC BADGES
    ========================================================================== */
@@ -753,7 +758,7 @@ button, input, select, textarea {
   display: flex;
   flex-direction: column;
   gap: 0.3rem;
-  color: rgba(248, 250, 252, 0.54);
+  color: rgba(248, 250, 252, 0.80);
   cursor: pointer;
   transition: color 0.25s ease;
 }
@@ -797,7 +802,7 @@ button, input, select, textarea {
 }
 
 .hero-exif {
-  color: rgba(148, 163, 184, 0.85);
+  color: #CBD5E1;
   display: flex;
   align-items: center;
   gap: 0.5rem;
@@ -902,7 +907,7 @@ button, input, select, textarea {
 
 .vf-cat {
   display: block;
-  color: var(--crimson-500);
+  color: #FDA4AF;
   margin-bottom: 0.15rem;
 }
 
@@ -1474,6 +1479,9 @@ button, input, select, textarea {
   max-width: 18ch;
 }
 .page-hero-title em { font-style: italic; color: var(--blue-600); }
+.page-hero-dark .page-hero-title {
+  color: var(--white);
+}
 .page-hero-dark .page-hero-title em { color: var(--blue-400); }
 
 .page-hero-lead {
@@ -1484,7 +1492,7 @@ button, input, select, textarea {
 }
 
 .page-hero-dark .page-hero-lead {
-  color: var(--ink-light-muted);
+  color: #E2E8F0;
 }
 
 /* ==========================================================================
@@ -2312,6 +2320,38 @@ button, input, select, textarea {
   max-width: 38ch;
 }
 
+.footer-socials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-top: 1rem;
+}
+
+.social-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.48rem;
+  padding: 0.5rem 0.95rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: var(--white);
+  font-size: 0.84rem;
+  font-weight: 600;
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+.social-pill:hover {
+  background: var(--blue-600);
+  border-color: var(--blue-500);
+  transform: translateY(-2px);
+}
+
+.home-faq-wrap {
+  margin-top: 4rem;
+  padding-top: 3.5rem;
+  border-top: 1px solid var(--border-light);
+}
+
 .footer-specs {
   display: flex;
   gap: 0.55rem;
@@ -2348,8 +2388,8 @@ button, input, select, textarea {
 
 .footer-meta-label {
   display: block;
-  color: rgba(148, 163, 184, 0.72);
-  font-size: 0.64rem;
+  color: #94A3B8;
+  font-size: 0.66rem;
   margin-bottom: 0.15rem;
 }
 
@@ -2371,7 +2411,7 @@ button, input, select, textarea {
   flex-wrap: wrap;
   gap: 1rem;
   font-size: 0.85rem;
-  color: rgba(248, 250, 252, 0.6);
+  color: #CBD5E1;
 }
 .footer-bottom p { margin: 0; }
 
@@ -2402,18 +2442,18 @@ button, input, select, textarea {
   display: inline-flex;
   align-items: center;
   gap: 0.55rem;
-  background: #16A34A;
+  background: #15803D;
   color: var(--white);
   padding: 0.72rem 1.1rem;
   border-radius: 999px;
   font-weight: 600;
   font-size: 0.88rem;
-  box-shadow: 0 12px 28px rgba(22, 163, 74, 0.35);
+  box-shadow: 0 12px 28px rgba(21, 128, 61, 0.35);
   transition: transform 0.3s var(--ease-expo), background-color 0.2s ease;
 }
 .dock-wa-btn:hover {
   transform: translateY(-3px);
-  background: #15803D;
+  background: #166534;
 }
 
 .dock-top-btn {

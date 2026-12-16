@@ -25,14 +25,14 @@ require __DIR__ . '/includes/header.php';
 
 <section class="page-hero page-hero-light">
   <div class="container">
-    <span class="eyebrow reveal-up">VISUAL ARCHIVE // <?= count($EKM_GALLERY) ?> CURATED WORKS</span>
-    <h1 class="page-hero-title reveal-up" data-delay="60">Every Frame Tells Its <em>Own Story.</em></h1>
-    <p class="page-hero-lead reveal-up" data-delay="120">
-      Optimized in crisp WebP format for instant viewing. Click any photograph to inspect full-resolution detail in our cinema lightbox.
+    <span class="eyebrow">PHOTO GALLERY // <?= count($EKM_GALLERY) ?> REAL PHOTOS</span>
+    <h1 class="page-hero-title">See Our Recent <em>Work.</em></h1>
+    <p class="page-hero-lead">
+      Pick a category below to view our wedding, graduation, portrait, and event photos. Tap any photo to see it full size.
     </p>
 
     <!-- Category Filter Bar -->
-    <div class="filter-bar reveal-up" data-delay="180" role="tablist" aria-label="Filter portfolio by category" data-initial-cat="<?= e($initialCat) ?>">
+    <div class="filter-bar" role="tablist" aria-label="Filter portfolio by category" data-initial-cat="<?= e($initialCat) ?>">
       <?php foreach ($EKM_CATEGORIES as $slug => $label): ?>
       <button
         type="button"

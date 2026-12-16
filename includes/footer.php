@@ -43,9 +43,9 @@
       <!-- Editorial Booking Banner inside Footer -->
       <div class="footer-cta-band reveal-up">
         <div class="footer-cta-copy">
-          <span class="eyebrow eyebrow-light"><span class="rec-pulse"></span> NOW BOOKING 2026 / 2027 DATES</span>
+          <span class="eyebrow eyebrow-light"><span class="rec-pulse"></span> NOW BOOKING EVENTS</span>
           <h2 class="footer-headline">You Celebrate. <em>We Capture.</em></h2>
-          <p class="footer-subtext">Weddings, ruracios, graduations, studio portraits, aerial drone &amp; multi-camera live streaming — crafted with cinema discipline.</p>
+          <p class="footer-subtext">Clear photos, 4K video, drone shots, and live streaming for weddings, ruracios, graduations, portraits, and parties across Kenya.</p>
         </div>
         <div class="footer-cta-actions">
           <a href="<?= e(whatsapp_url()) ?>" target="_blank" rel="noopener noreferrer" class="btn btn-crimson btn-lg magnetic-btn" data-cursor="book">
@@ -75,14 +75,17 @@
             </span>
           </a>
           <p class="footer-about-text">
-            <?= e(SITE_TAGLINE) ?> Dedicated to honest storytelling, true-to-life colour, crisp audio, and dependable on-time delivery across Kenya.
+            <?= e(SITE_TAGLINE) ?> Based in Sultan Hamud, Makueni, we travel across Kenya to deliver clear photos, smooth 4K videos, and on-time service.
           </p>
-          <div class="footer-specs mono-tag">
-            <span>4K CINEMA</span>
-            <span>·</span>
-            <span>AERIAL DRONE</span>
-            <span>·</span>
-            <span>LIVE STREAM</span>
+          <div class="footer-socials" aria-label="Event Kraft Media Social Links">
+            <a href="<?= e(SITE_TIKTOK_URL) ?>" target="_blank" rel="noopener noreferrer" class="social-pill" aria-label="Follow Event Kraft Media on TikTok">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.27 6.27 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.69a8.18 8.18 0 0 0 4.78 1.52V6.76a4.85 4.85 0 0 1-1.01-.07Z"/></svg>
+              <span>TikTok</span>
+            </a>
+            <a href="<?= e(whatsapp_url()) ?>" target="_blank" rel="noopener noreferrer" class="social-pill" aria-label="Chat with Event Kraft Media on WhatsApp">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.46 0 .1 5.36.1 11.96c0 2.1.55 4.16 1.6 5.97L0 24l6.26-1.64a11.9 11.9 0 0 0 5.8 1.48h.01c6.6 0 11.96-5.36 11.96-11.96 0-3.2-1.24-6.2-3.51-8.4Zm-8.45 18.32h-.01a9.87 9.87 0 0 1-5.04-1.38l-.36-.21-3.71.97.99-3.62-.24-.37a9.84 9.84 0 0 1-1.52-5.24c0-5.44 4.43-9.87 9.88-9.87 2.64 0 5.12 1.03 6.98 2.9a9.8 9.8 0 0 1 2.89 6.98c0 5.45-4.43 9.84-9.86 9.84Z"/></svg>
+              <span>WhatsApp</span>
+            </a>
           </div>
         </div>
 
