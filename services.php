@@ -7,18 +7,17 @@ require_once __DIR__ . '/data/media.php';
 $pageTitle       = 'Services & Packages — ' . SITE_NAME;
 $pageDescription = 'Simple, clear event photography, 4K videography, drone shots, and live streaming packages by Event Kraft Media in Sultan Hamud, Makueni, and across Kenya.';
 $currentPage     = 'services';
-$headerTheme     = 'dark';
+$headerTheme     = 'light';
 $pageFaqs        = $EKM_FAQS;
 
 require __DIR__ . '/includes/header.php';
 ?>
 
-<section class="page-hero page-hero-dark">
-  <div class="hero-ambient" aria-hidden="true"></div>
+<section class="page-hero page-hero-light">
   <div class="container">
-    <span class="eyebrow eyebrow-light"><span class="rec-pulse"></span> PHOTO · VIDEO · DRONE · LIVE</span>
-    <h1 class="page-hero-title title-light">Simple, Clear Services for <em>Every Event.</em></h1>
-    <p class="page-hero-lead desc-light">
+    <span class="eyebrow"><span class="rec-pulse"></span> PHOTO · VIDEO · DRONE · LIVE</span>
+    <h1 class="page-hero-title">Simple, Clear Services for <em>Every Event.</em></h1>
+    <p class="page-hero-lead">
       From short studio portrait shoots to full wedding days with 4K video, aerial drone views, and live streaming for family far away.
     </p>
   </div>

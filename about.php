@@ -7,17 +7,16 @@ require_once __DIR__ . '/data/media.php';
 $pageTitle       = 'About Studio — ' . SITE_NAME;
 $pageDescription = 'Discover the craft, team philosophy, and production standards behind Event Kraft Media — capturing moments and creating lasting memories across Kenya.';
 $currentPage     = 'about';
-$headerTheme     = 'dark';
+$headerTheme     = 'light';
 
 require __DIR__ . '/includes/header.php';
 ?>
 
-<section class="page-hero page-hero-dark">
-  <div class="hero-ambient" aria-hidden="true"></div>
+<section class="page-hero page-hero-light">
   <div class="container">
-    <span class="eyebrow eyebrow-light">ABOUT US // SULTAN HAMUD, MAKUENI</span>
-    <h1 class="page-hero-title title-light">Friendly Team. Clear Photos. <em>On-Time Delivery.</em></h1>
-    <p class="page-hero-lead desc-light">
+    <span class="eyebrow">ABOUT US // SULTAN HAMUD, MAKUENI</span>
+    <h1 class="page-hero-title">Friendly Team. Clear Photos. <em>On-Time Delivery.</em></h1>
+    <p class="page-hero-lead">
       We make photography and video easy and stress-free—so you can enjoy your celebration while we capture every memory clearly.
     </p>
   </div>

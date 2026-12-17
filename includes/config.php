@@ -40,8 +40,11 @@ function e(string $value): string {
     return htmlspecialchars($value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
 }
 
+define('ASSET_VERSION', '20261217a');
+
 /**
- * Auto cache-busted asset URL using filemtime().
+ * Auto cache-busted asset URL using filemtime() on cPanel/local
+ * and ASSET_VERSION on Vercel serverless so CSS/JS updates immediately.
  */
 function asset(string $relativePath): string {
     $cleanPath = '/' . ltrim($relativePath, '/');
@@ -49,7 +52,7 @@ function asset(string $relativePath): string {
     if (is_file($diskPath)) {
         return $cleanPath . '?v=' . filemtime($diskPath);
     }
-    return $cleanPath;
+    return $cleanPath . '?v=' . ASSET_VERSION;
 }
 
 /**
